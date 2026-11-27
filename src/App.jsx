@@ -85,57 +85,79 @@ function App() {
     await fetch(`${API}/recheck/${id}`, { method: "POST", headers: authHeaders });
     loadPages();
   }
-
   if (!token) {
     return (
-      <div style={{ maxWidth: 400, margin: "40px auto" }}>
-        <h1>My Web Archive</h1>
-        <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-        />
-        <button onClick={login}>Log in</button>
-        <button onClick={signup}>Sign up</button>
-        <p>{authMessage}</p>
+      <div className="container auth">
+        <div className="card stack">
+          <h1>My Web Archive</h1>
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
+          />
+          <div className="row">
+            <button onClick={login}>Log in</button>
+            <button className="secondary" onClick={signup}>Sign up</button>
+          </div>
+          <p className="message">{authMessage}</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 600, margin: "40px auto" }}>
-      <h1>My Web Archive</h1>
-      <button onClick={logout}>Log out</button>
-
-      <div style={{ marginTop: 16 }}>
-        <input
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="Paste a URL to save"
-        />
-        <button onClick={savePage}>Save</button>
-        <p>{message}</p>
+    <div className="container">
+      <div className="header">
+        <h1>My Web Archive</h1>
+        <button className="secondary" onClick={logout}>Log out</button>
       </div>
 
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search saved pages"
-      />
-      <button onClick={search}>Search</button>
-
-      {pages.map((p) => (
-        <div key={p.id} style={{ margin: "12px 0" }}>
-          <strong>{p.title || p.url}</strong> — {p.status}{" "}
-          <button onClick={() => recheck(p.id)}>Re-check</button>
+      <div className="card">
+        <div className="row">
+          <input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="Paste a URL to save"
+          />
+          <button onClick={savePage}>Save</button>
         </div>
-      ))}
+        <p className="message">{message}</p>
+      </div>
+
+      <div className="card">
+        <div className="row">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search saved pages"
+          />
+          <button onClick={search}>Search</button>
+        </div>
+      </div>
+
+      <div className="card">
+        {pages.length === 0 && <p className="empty">Nothing saved yet.</p>}
+        {pages.map((p) => (
+          <div key={p.id} className="page">
+            <div>
+              <div className="page-title">{p.title || p.url}</div>
+              <div className="page-url">{p.url}</div>
+            </div>
+            <div className="page-actions">
+              <span className={`badge ${p.status}`}>{p.status}</span>
+              <button className="secondary" onClick={() => recheck(p.id)}>
+                Re-check
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
